@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Religious Turmoil Relevant to the English World leading up to the American Revolution</title>
+        <style>
+            body {
+                font-family: sans-serif;
+                background: #f9f9f9;
+                margin: 0;
+                padding: 20px 60px;
+                box-sizing: border-box;
+            }
+            h1 {
+                text-align: center;
+                font-size: 2.2em;
+                font-weight: 500;
+                color: #333;
+                margin-bottom: 28px;
+            }
+            .legend {
+                position: fixed;
+                top: 40px;
+                right: 40px;
+                background: white;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 12px 16px;
+                font-size: 13px;
+                color: #444;
+                box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+                line-height: 2;
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+            .legend-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .zoom-controls {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                margin-bottom: 40px;
+            }
+            .zoom-controls label {
+                font-size: 16px;
+                color: #888;
+            }
+            .zoom-controls input[type=range] {
+                width: 240px;
+                cursor: pointer;
+            }
+            .zoom-controls button {
+                font-size: 15px;
+                padding: 6px 18px;
+                cursor: pointer;
+                border: 1px solid #ccc;
+                border-radius: 6px;
+                background: white;
+                color: #555;
+            }
+            .zoom-controls button:hover { background: #eee; }
+            .timeline-wrapper {
+                overflow-x: auto;
+                padding: 40px 0 80px;
+            }
+            .timeline-container {
+                position: relative;
+                height: 800px;
+                flex-shrink: 0;
+            }
+            .timeline-line {
+                position: absolute;
+                top: 50%;
+                height: 7px;
+                background: #7A3B1E;
+                transform: translateY(-50%);
+                border-radius: 4px;
+            }
+            .event-marker {
+                position: absolute;
+                top: 50%;
+                display: flex;
+                align-items: center;
+            }
+            .event-marker.above {
+                flex-direction: column;
+                transform: translate(-50%, -100%);
+            }
+            .event-marker.below {
+                flex-direction: column;
+                transform: translate(-50%, 0%);
+            }
+            .branch {
+                width: 3px;
+                flex-shrink: 0;
+            }
+            .event-dot {
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                border: 4px solid #f9f9f9;
+                outline: 3px solid;
+                cursor: pointer;
+                flex-shrink: 0;
+                z-index: 1;
+                transition: opacity 0.2s;
+            }
+            .event-dot:hover { opacity: 0.75; }
+            .event-label {
+                text-align: center;
+                padding: 10px 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .event-title {
+                font-size: 15px;
+                font-weight: 500;
+                max-width: 130px;
+                line-height: 1.4;
+            }
+            .event-year {
+                font-size: 13px;
+                color: #999;
+                margin-top: 4px;
+            }
+            .event-detail {
+                display: none;
+                position: absolute;
+                background: white;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                padding: 14px 18px;
+                font-size: 14px;
+                color: #444;
+                width: 220px;
+                z-index: 10;
+                line-height: 1.6;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            }
+            .event-marker.above .event-detail {
+                bottom: calc(100% + 12px);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .event-marker.below .event-detail {
+                top: calc(100% + 12px);
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .event-detail.open { display: block; }
+        </style>
+    </head>
+    <body>
+        <h1>Religious Turmoil Relevant to the English World leading up to the American Revolution</h1>
+        <div class="legend">
+            <div class="legend-item"><svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg> Catholic</div>
+            <div class="legend-item"><svg style="width:20px;height:32px;margin-left:10px;" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg> Protestant</div>
+        </div>
+        <div class="zoom-controls">
+            <label>Zoom</label>
+            <input type="range" id="zoomSlider" min="0" max="100" value="60" step="1"
+                   oninput="applyZoom(this.value)">
+            <button onclick="resetZoom()">&#8962; Home</button>
+        </div>
+        <div class="timeline-wrapper">
+            <div class="timeline-container" id="tlContainer">
+                <div class="timeline-line" id="tlLine"></div>
+                
+            <div class="event-marker above" style="left: 300.0px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Columbus Sails the Ocean Blue</div>
+                        <div class="event-year">1492</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Columbus sails across the Atlantic in the name of Spain, marking European contact with the Americas.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 315.8px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#27AE60;">John Cabot reaches Americas</div>
+                        <div class="event-year">1497</div>
+                    </div>
+                    <div class="event-detail">First recorded Englishman in the Americas, sailing under the English flag.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 433.1px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4622A;">Henry VIII breaks from Catholic Church</div>
+                        <div class="event-year">1534</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Establishes the Church of England, sparking centuries of religious conflict.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 446.6px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#7D3FC8;">Catholic rebellion in Northern England</div>
+                        <div class="event-year">1536</div>
+                    </div>
+                    <div class="event-detail">Around 50,000 Catholics follow Robert Aske in revolt. Aske is executed.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 483.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#C0395A;">Edward Maria Wingfield born</div>
+                        <div class="event-year">1550</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Future first Colonial Governor of Virginia born in Stonely, England.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 497.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#17A3A3;">Queen Mary I takes throne</div>
+                        <div class="event-year">1553</div>
+                    </div>
+                    <div class="event-detail">Re-instates Catholicism; has over 280 Protestants burned at the stake. This earns her the nickname 'Bloody Mary'</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 510.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4921A;">Queen Elizabeth I takes throne</div>
+                        <div class="event-year">1558</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Re-instates Church of England; bans Catholic Mass and persecutes Catholics.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 524.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#4A8FA8;">Geneva Bible published</div>
+                        <div class="event-year">1560</div>
+                    </div>
+                    <div class="event-detail">First widely available English translation of the Bible. Its use is forbiden by the Catholic Church.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 594.7px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Roanoke Colony established</div>
+                        <div class="event-year">1585</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">First known English settlement in the Americas, in modern-day North Carolina. This colony did not survive and became known as the 'Lost Colony of Roanoke'.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 608.2px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#27AE60;">Mary Queen of Scots executed</div>
+                        <div class="event-year">1587</div>
+                    </div>
+                    <div class="event-detail">Rightful Queen of England and Scotland, but she was Catholic. She was executed after 19 years in prison.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 621.7px">
+                
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#D4622A;">Spanish Armada defeated</div>
+                        <div class="event-year">1588</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">King Philip II attempts to invade England and restore Catholicism; fails.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 635.2px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#7D3FC8;">Romeo and Juliet Published</div>
+                        <div class="event-year">1597</div>
+                    </div>
+                    <div class="event-detail">Shakespeare's Romeo and Juliet first published.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 651.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#C0395A;">King James I becomes King</div>
+                        <div class="event-year">1603</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Son of Mary Queen of Scots; Protestant ruler of England.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 665.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#17A3A3;">Gunpowder Plot</div>
+                        <div class="event-year">1605</div>
+                    </div>
+                    <div class="event-detail">English Catholics attempt to assassinate King James I. Guy Fawkes executed.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 678.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">English settlers arrive in Jamestown</div>
+                        <div class="event-year">1607</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">First permanent English colony in the Americas established in what is now Virginia.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 692.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#4A8FA8;">First Pilgrims flee to Netherlands</div>
+                        <div class="event-year">1607</div>
+                    </div>
+                    <div class="event-detail">Pilgrims leave England seeking religious freedom.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 705.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#2E86C1;">Douay-Rheims Bible published</div>
+                        <div class="event-year">1610</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">First English Bible approved by the Catholic Church.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 719.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#27AE60;">King James Bible published</div>
+                        <div class="event-year">1611</div>
+                    </div>
+                    <div class="event-detail">Commissioned by King James I as a compromise between Puritan and Church of England factions. It became the most widely read Bible in the English-speaking world. Not approved by the Catholic Church; retains the Apocrypha until 1885.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 732.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4622A;">Pendle Witch Trials begin</div>
+                        <div class="event-year">1612</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">10 people executed in England during these trials.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 746.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#7D3FC8;">Pilgrims sail on the Mayflower</div>
+                        <div class="event-year">1620</div>
+                    </div>
+                    <div class="event-detail">Pilgrims seek to separate from the Church of England; establish Plymouth Colony.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 759.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#C0395A;">King Charles I becomes King</div>
+                        <div class="event-year">1625</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">While Protestant, his Catholic wife causes Parliament to distrust him.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 773.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#17A3A3;">First Puritans arrive in Americas</div>
+                        <div class="event-year">1628</div>
+                    </div>
+                    <div class="event-detail">English Separatists who think the Church of England is too Catholic. They established a settlement in Salem, Massachusetts, beginning a wave of Puritan migration to New England.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 786.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">Massachusetts Bay Colony established</div>
+                        <div class="event-year">1630</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Founded by Puritan settlers; Boston becomes capital in 1632.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 800.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#4A8FA8;">Maryland founded</div>
+                        <div class="event-year">1634</div>
+                    </div>
+                    <div class="event-detail">Established as a refuge for English Catholics.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 813.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Rhode Island founded</div>
+                        <div class="event-year">1636</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Advocates for religious tolerance; refuge for Baptists, Puritans, Catholics.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 827.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#27AE60;">Connecticut founded</div>
+                        <div class="event-year">1636</div>
+                    </div>
+                    <div class="event-detail">Founded by Puritan minister Thomas Hooker after a dispute over governance.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 840.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4622A;">Prayer Book Riots in Edinburgh</div>
+                        <div class="event-year">1637</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Charles I tried to impose Anglican worship on Presbyterian Scotland. Jenny Geddes famously threw a stool at the Dean of Edinburgh's St Giles Cathedral, sparking Protestant on Protestant violence and the Wars of the Three Kingdoms.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 854.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#7D3FC8;">National Covenant signed</div>
+                        <div class="event-year">1638</div>
+                    </div>
+                    <div class="event-detail">Scots formally reject King Charles' changes to the Church of Scotland.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 867.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#C0395A;">First Baptist Church in America founded</div>
+                        <div class="event-year">1638</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Founded in Providence, Rhode Island.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 881.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#17A3A3;">Bishop's Wars fought</div>
+                        <div class="event-year">1639</div>
+                    </div>
+                    <div class="event-detail">In reaction to Charles' proposed changes and the Prayer Book Riots, Scotland raised an army and twice invaded northern England, humiliating Charles I and forcing him to back down.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 894.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#D4921A;">Irish Catholics rebel</div>
+                        <div class="event-year">1641</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Begins the Irish Confederate Wars, lasting 12 years and killing hundreds of thousands of Irish.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 908.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#4A8FA8;">English Civil War begins</div>
+                        <div class="event-year">1642</div>
+                    </div>
+                    <div class="event-detail">Monarchy overthrown; Puritanism becomes most powerful religion in England.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 921.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">English Civil War ends</div>
+                        <div class="event-year">1651</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Parliamentarians victorious; Navigation Acts punish royalist colonies.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 935.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#27AE60;">King Charles II becomes King</div>
+                        <div class="event-year">1660</div>
+                    </div>
+                    <div class="event-detail">End of Parliamentarian rule; bad news for Puritans in Massachusetts. Charles lived sympathetic to Catholics, and converted shortly before he died</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 948.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4622A;">Pennsylvania founded</div>
+                        <div class="event-year">1681</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">William Penn founds it as a refuge for Quakers.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 962.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#7D3FC8;">King James II becomes King</div>
+                        <div class="event-year">1685</div>
+                    </div>
+                    <div class="event-detail">The first openly Catholic monarch since Mary I. He appointed Catholics to military and government positions, issued the Declaration of Indulgence suspending anti-Catholic laws, and had a Catholic heir. This greatly alarmed Protestant England</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 975.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#C0395A;">Glorious Revolution</div>
+                        <div class="event-year">1688</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Alarmed by James II's Catholicsm, Parliment invites William of Orange to take the English throne.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 989.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#17A3A3;">William III becomes King</div>
+                        <div class="event-year">1689</div>
+                    </div>
+                    <div class="event-detail">Protestant rule restored. Overturns James II's Catholic-friendly policies and signs the Bill of Rights limiting royal power.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1002.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#D4921A;">Williamite War in Ireland</div>
+                        <div class="event-year">1689</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Irish Catholics fought to restore the Catholic King James II. The Catholic forces were decisively defeated and the aftermath brought brutal Penal Laws stripping Irish Catholics of land, voting rights, and religious freedoms.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1016.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#4A8FA8;">Plymouth Colony absorbed</div>
+                        <div class="event-year">1691</div>
+                    </div>
+                    <div class="event-detail">Merged into the Massachusetts Bay Colony.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1029.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#2E86C1;">Salem Witch Trials begin</div>
+                        <div class="event-year">1692</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Claim 19 lives over more than a year in Salem, Massachusetts.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1043.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#27AE60;">Jacobites attempt to assassinate William</div>
+                        <div class="event-year">1696</div>
+                    </div>
+                    <div class="event-detail">A Catholic Jacobite plot to assassinate William III and restore James II to the throne. The plot was discovered and the ringleaders executed, and it hardened anti-Catholic sentiment in England</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1056.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4622A;">Act of Settlement passed</div>
+                        <div class="event-year">1701</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Bars any non-Protestant from the English throne.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1070.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#7D3FC8;">Queen Anne becomes Queen</div>
+                        <div class="event-year">1702</div>
+                    </div>
+                    <div class="event-detail">Anne oversaw the stripping of Catholic rights in Maryland. Catholicism was effectively outlawed there; Catholics lost the right to vote, hold office, and practice their faith publicly.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1083.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#C0395A;">Ben Franklin born</div>
+                        <div class="event-year">1706</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Born in Boston, Massachusetts.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1097.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#17A3A3;">Scotland and England merge</div>
+                        <div class="event-year">1707</div>
+                    </div>
+                    <div class="event-detail">Become the Kingdom of Great Britain under Queen Anne.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1110.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#D4921A;">George I becomes King</div>
+                        <div class="event-year">1714</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">First Hanoverian king; didn't speak English.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1124.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#4A8FA8;">Jacobites rise up again</div>
+                        <div class="event-year">1715</div>
+                    </div>
+                    <div class="event-detail">The largest Jacobite uprising yet. Scottish and English Catholics rallied to put James Francis Edward Stuart, the 'Old Pretender,' on the throne. Initial successes in Scotland gave way to defeat at the Battle of Sheriffmuir. </div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1137.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Blackbeard captures Queen Anne's Revenge</div>
+                        <div class="event-year">1717</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Blockades the port of Charles Town, South Carolina a year later.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1151.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#27AE60;">George II becomes King of Great Britain</div>
+                        <div class="event-year">1727</div>
+                    </div>
+                    <div class="event-detail"></div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1164.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4622A;">George Washington born</div>
+                        <div class="event-year">1732</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Born in Popes Creek, Virginia.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1178.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#7D3FC8;">John Adams born</div>
+                        <div class="event-year">1735</div>
+                    </div>
+                    <div class="event-detail">Born in Braintree, Massachusetts.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1191.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#C0395A;">First Great Awakening</div>
+                        <div class="event-year">1735</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Baptists, Methodists, and Presbyterians surpass Anglicanism in popularity in the colonies.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1205.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#17A3A3;">Patrick Henry born</div>
+                        <div class="event-year">1736</div>
+                    </div>
+                    <div class="event-detail">Born in Studley, Virginia.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1218.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">Thomas Jefferson born</div>
+                        <div class="event-year">1743</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Born in Shadwell Plantation, Virginia.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1232.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#4A8FA8;">Final Jacobite rising</div>
+                        <div class="event-year">1745</div>
+                    </div>
+                    <div class="event-detail">Bonnie Prince Charlie lands in Scotland and rallies Highland clans in a last desperate attempt to restore the Catholic Stuart line. He marches deep into England before retreating. The highlanders are crushed once and for all at Culloden in 1746, which was the last battle fought on British soil. The Highland way of life was systematically destroyed in the aftermath. The song Loch Lomond is said to have been written by a Jacobite prisoner awaiting execution after the battle.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1245.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">James Madison born</div>
+                        <div class="event-year">1751</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Born in Port Conway, Virginia.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1259.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#27AE60;">Battle of Jumonville Glen</div>
+                        <div class="event-year">1754</div>
+                    </div>
+                    <div class="event-detail">Washington leads attack on French troops, sparking the French and Indian War.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1272.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4622A;">Alexander Hamilton born</div>
+                        <div class="event-year">1755</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Born in Charlestown, Nevis.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1286.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        <svg style="width:20px;height:32px" viewBox="0 0 20 32" xmlns="http://www.w3.org/2000/svg">
+  <rect x="8" y="0" width="4" height="32" fill="#000000"/>
+  <rect x="0" y="10" width="20" height="4" fill="#000000"/>
+</svg>
+                        <div class="event-title" style="color:#7D3FC8;">George III becomes King</div>
+                        <div class="event-year">1760</div>
+                    </div>
+                    <div class="event-detail">King of Great Britain during the American Revolution. Also first Monarch to natively speak English since Queen Anne</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1299.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#C0395A;">Britain wins French and Indian War</div>
+                        <div class="event-year">1763</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">France cedes nearly all its territory in the Americas. Interestingly, George Washington can resonably be blamed for starting this conflict</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1313.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#17A3A3;">Chief Pontiac's revolt</div>
+                        <div class="event-year">1763</div>
+                    </div>
+                    <div class="event-detail">Odawa Nation attacks British settlers west of the Appalachians.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1326.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">Sugar and Stamp Acts</div>
+                        <div class="event-year">1765</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Met with major backlash and boycotts; eventually repealed.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1340.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#4A8FA8;">Sons of Liberty formed</div>
+                        <div class="event-year">1765</div>
+                    </div>
+                    <div class="event-detail">A secret society formed in the American colonies to protest British taxation and resist the Stamp Act.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1353.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Declaratory Act passed</div>
+                        <div class="event-year">1766</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Parliament asserts authority to rule colonies 'in all cases whatsoever'.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1367.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#27AE60;">Townshend Acts passed</div>
+                        <div class="event-year">1767</div>
+                    </div>
+                    <div class="event-detail">Tax glass, lead, paint, paper, and foreign tea; enrages colonists.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1380.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4622A;">British soldiers sent to Boston</div>
+                        <div class="event-year">1768</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Many residents forced to house soldiers against their will.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1394.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#7D3FC8;">Boston Massacre</div>
+                        <div class="event-year">1770</div>
+                    </div>
+                    <div class="event-detail">British soldiers open fire on an angry crowd, killing five unarmed civilians. Patriots like Samuel Adams were quick to use this as proof of British tyranny. News spread across the colonies like wildfire, sowing seeds of distrust towards any English armed forces.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1407.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#C0395A;">HMS Gaspee burned</div>
+                        <div class="event-year">1772</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">Sons of Liberty burn a British ship.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1421.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#17A3A3;">Tea Act passed</div>
+                        <div class="event-year">1773</div>
+                    </div>
+                    <div class="event-detail">Exempts British East India Company tea from all tariffs.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1434.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">Boston Tea Party</div>
+                        <div class="event-year">1773</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">Similar incidents occur across the colonies.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1448.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#4A8FA8;">Fairfax Resolves</div>
+                        <div class="event-year">1774</div>
+                    </div>
+                    <div class="event-detail">George Washington calls a meeting to reject Parliament's authority to tax colonies without representation.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1461.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">First Continental Congress</div>
+                        <div class="event-year">1774</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Meets in Independence Hall, Philadelphia.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1475.3px">
+                
+                    <div class="branch" style="background:#27AE60; height:130px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#27AE60; outline-color:#27AE60;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#27AE60;">Intolerable Acts passed</div>
+                        <div class="event-year">1774</div>
+                    </div>
+                    <div class="event-detail">Punish Massachusetts for the Boston Tea Party; Quebec Act expands Catholic tolerance.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1488.8px">
+                
+                    <div class="event-label">
+                        <svg style="width:40px;height:54px;" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" class="iconify iconify--emojione-monotone" preserveAspectRatio="xMidYMid meet"><path d="M55 23.353s-1.729-1.469-4.23-2.286c-.693-2.334-2.416-3.986-4.432-3.986c-.865 0-1.676.305-2.377.839c.803.611 1.454 1.521 1.873 2.614H35.037V10.51c1.178.389 2.159.994 2.816 1.738c.576-.649.904-1.403.904-2.208c0-1.87-1.781-3.469-4.295-4.112C33.582 3.605 31.999 2 31.999 2s-1.582 1.605-2.463 3.928c-2.514.644-4.294 2.242-4.294 4.112c0 .805.328 1.559.904 2.208c.657-.744 1.639-1.35 2.816-1.738v10.023H18.166c.418-1.094 1.071-2.003 1.871-2.614c-.698-.534-1.51-.839-2.377-.839c-2.016 0-3.736 1.652-4.431 3.986c-2.5.818-4.229 2.287-4.229 2.287s1.729 1.47 4.229 2.287c.694 2.334 2.415 3.987 4.431 3.987c.867 0 1.679-.306 2.377-.84c-.8-.611-1.453-1.521-1.871-2.615h10.797V53.49c-1.178-.388-2.159-.994-2.816-1.736c-.576.648-.904 1.402-.904 2.206c0 1.87 1.78 3.47 4.294 4.112c.88 2.324 2.462 3.928 2.462 3.928s1.583-1.604 2.464-3.928c2.514-.643 4.295-2.242 4.295-4.112c0-.804-.328-1.558-.904-2.206c-.657.742-1.639 1.349-2.816 1.736V26.172h10.797c-.419 1.094-1.07 2.004-1.873 2.615c.701.534 1.512.84 2.377.84c2.016 0 3.738-1.653 4.432-3.987c2.5-.818 4.229-2.287 4.229-2.287" fill="#000000"></path></svg>
+                        <div class="event-title" style="color:#D4622A;">Quebec Act passed</div>
+                        <div class="event-year">1774</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4622A; outline-color:#D4622A;"></div>
+                    <div class="branch" style="background:#D4622A; height:75px;"></div>
+                    <div class="event-detail">Grants religious freedoms to Catholics in Quebec. Upset many American Protestants.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1502.3px">
+                
+                    <div class="branch" style="background:#7D3FC8; height:110px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#7D3FC8; outline-color:#7D3FC8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#7D3FC8;">Massachusetts declared in rebellion</div>
+                        <div class="event-year">1775</div>
+                    </div>
+                    <div class="event-detail">The British Parliament officially declares Massachusetts to be in a state of rebellion, authorizing military force to restore order. Seen as massive English overreach, it hardened resistance across all thirteen colonies.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1515.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#C0395A;">Shot heard round the world</div>
+                        <div class="event-year">1775</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#C0395A; outline-color:#C0395A;"></div>
+                    <div class="branch" style="background:#C0395A; height:90px;"></div>
+                    <div class="event-detail">The War for American Independence begins in Lexington, Massachusetts.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1529.3px">
+                
+                    <div class="branch" style="background:#17A3A3; height:60px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#17A3A3; outline-color:#17A3A3;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#17A3A3;">Second Continental Congress</div>
+                        <div class="event-year">1775</div>
+                    </div>
+                    <div class="event-detail">The thirteen colonies unite in Philadelphia, create the Continental Army, and appoint George Washington as its commander.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1542.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#D4921A;">Battle of Bunker Hill</div>
+                        <div class="event-year">1775</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#D4921A; outline-color:#D4921A;"></div>
+                    <div class="branch" style="background:#D4921A; height:140px;"></div>
+                    <div class="event-detail">The British took nearby Breed's hill but at enormous cost. Considred a moral victory for the rebels.</div>
+                
+            </div>
+            
+            <div class="event-marker below" style="left: 1556.3px">
+                
+                    <div class="branch" style="background:#4A8FA8; height:80px;"></div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#4A8FA8; outline-color:#4A8FA8;"></div>
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#4A8FA8;">Olive Branch Petition sent</div>
+                        <div class="event-year">1775</div>
+                    </div>
+                    <div class="event-detail">A last attempt to avoid war. George III refused to even read it and declared the colonies in open rebellion.</div>
+                
+            </div>
+            
+            <div class="event-marker above" style="left: 1569.8px">
+                
+                    <div class="event-label">
+                        
+                        <div class="event-title" style="color:#2E86C1;">Declaration of Independence adopted</div>
+                        <div class="event-year">1776</div>
+                    </div>
+                    <div class="event-dot" onclick="toggleDetail(this)" style="background:#2E86C1; outline-color:#2E86C1;"></div>
+                    <div class="branch" style="background:#2E86C1; height:55px;"></div>
+                    <div class="event-detail">Second Continental Congress unanimously adopts the Declaration on July 4.</div>
+                
+            </div>
+            
+            </div>
+        </div>
+        <script>
+            var PADDING = 300;
+            var BASE_WIDTH = 900;
+            var container = document.getElementById('tlContainer');
+            var line = document.getElementById('tlLine');
+            var markers = document.querySelectorAll('.event-marker');
+
+            function sliderToContentWidth(val) {
+                var min = BASE_WIDTH, max = 15000;
+                var t = val / 100;
+                return Math.round(min * Math.pow(max / min, t));
+            }
+
+            function applyZoom(val) {
+                var contentWidth = sliderToContentWidth(val);
+                var totalWidth = contentWidth + PADDING * 2;
+                var scale = contentWidth / BASE_WIDTH;
+
+                container.style.width = totalWidth + 'px';
+                line.style.left = PADDING + 'px';
+
+                var maxX = 0;
+                markers.forEach(function(marker) {
+                    var basePx = parseFloat(marker.dataset.basePx);
+                    var newX = PADDING + (basePx - PADDING) * scale;
+                    marker.style.left = newX + 'px';
+                    if (newX > maxX) maxX = newX;
+                });
+
+                line.style.width = (maxX - PADDING) + 'px';
+            }
+
+            function resetZoom() {
+                document.getElementById('zoomSlider').value = 50;
+                applyZoom(60);
+            }
+
+            markers.forEach(function(marker) {
+                marker.dataset.basePx = parseFloat(marker.style.left);
+            });
+
+            applyZoom(60);
+
+            function toggleDetail(dot) {
+                const detail = dot.parentElement.querySelector('.event-detail');
+                document.querySelectorAll('.event-detail.open').forEach(d => {
+                    if (d !== detail) d.classList.remove('open');
+                });
+                detail.classList.toggle('open');
+            }
+        </script>
+    </body>
+    </html>
